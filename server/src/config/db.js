@@ -30,6 +30,13 @@ const seedDemoData = async () => {
   }
 };
 const connectDB = async () => {
+  if (!process.env.MONGO_URI) {
+    console.error('========================================================');
+    console.error('CRITICAL ERROR: MONGO_URI environment variable is not set!');
+    console.error('Please add MONGO_URI in your Render environment variables.');
+    console.error('========================================================');
+    process.exit(1);
+  }
   try {
     await mongoose.connect(process.env.MONGO_URI);
 
