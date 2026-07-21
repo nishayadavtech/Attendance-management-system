@@ -1,172 +1,146 @@
-/* Outfit & Inter Typography */
+/* Premium Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Outfit', 'Inter', sans-serif;
+  font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom premium scrollbar */
+/* Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(129, 140, 248, 0.1);
   border-radius: 99px;
-  border: 2px solid transparent;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.35);
+  background: rgba(129, 140, 248, 0.25);
 }
 
-/* Glowing background blobs animation */
+/* Background mesh & grid animations for Auth */
 .auth-bg-blob {
   position: absolute;
-  width: 500px;
-  height: 500px;
+  width: 600px;
+  height: 600px;
   border-radius: 50%;
-  mix-blend-mode: screen;
-  filter: blur(100px);
-  opacity: 0.15;
-  animation: floatBlobs 25s infinite alternate ease-in-out;
+  filter: blur(140px);
+  opacity: 0.12;
+  animation: floatBlobs 20s infinite alternate ease-in-out;
   pointer-events: none;
   z-index: 0;
 }
-
 .blob-1 {
-  background: radial-gradient(circle, #6366f1 0%, transparent 80%);
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
   top: -10%;
-  left: -10%;
+  left: -5%;
 }
-
 .blob-2 {
-  background: radial-gradient(circle, #0ea5e9 0%, transparent 80%);
+  background: radial-gradient(circle, #38bdf8 0%, transparent 70%);
   bottom: -15%;
-  right: -10%;
+  right: -5%;
   animation-delay: -5s;
 }
-
 .blob-3 {
-  background: radial-gradient(circle, #a855f7 0%, transparent 80%);
+  background: radial-gradient(circle, #a855f7 0%, transparent 70%);
   top: 40%;
-  left: 30%;
-  width: 350px;
-  height: 350px;
+  left: 20%;
+  width: 400px;
+  height: 400px;
   animation-delay: -10s;
 }
 
 @keyframes floatBlobs {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.95);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(40px, -60px) scale(1.1); }
+  100% { transform: translate(-20px, 20px) scale(0.95); }
 }
 
-/* Glassmorphism Classes */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+/* Premium Dashboard Metrics Glow */
+.metric-pop {
+  font-size: 2.85rem;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Active Nav Link Sliding Dot Indicator */
+.light-mode .metric-pop {
+  background: linear-gradient(135deg, #09090b 0%, #71717a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Active Sliding Nav Dot */
 .nav-dot {
   position: absolute;
-  left: 0;
-  width: 4px;
-  height: 20px;
+  left: 4px;
+  width: 3px;
+  height: 16px;
   background: #818cf8;
-  border-radius: 0 4px 4px 0;
+  border-radius: 4px;
   transition: all 0.3s ease;
 }
 
-/* Scanning interface animations */
+/* High-tech Scanning Overlays */
 .scanner-frame {
   position: relative;
   overflow: hidden;
-  border: 2px solid rgba(99, 102, 241, 0.3);
-  border-radius: 16px;
+  border: 1px solid rgba(129, 140, 248, 0.2);
 }
-
 .scanner-frame::after {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 4px;
-  background: linear-gradient(to right, transparent, #6366f1, #0ea5e9, #6366f1, transparent);
-  box-shadow: 0 0 15px #6366f1, 0 0 25px #0ea5e9;
-  animation: scanLine 3.5s infinite linear;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #818cf8, transparent);
+  box-shadow: 0 0 10px #818cf8;
+  animation: scanLine 3s infinite linear;
 }
 
 @keyframes scanLine {
-  0% {
-    top: 0%;
-  }
-  50% {
-    top: 100%;
-  }
-  100% {
-    top: 0%;
-  }
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
 }
 
+/* Custom border-pulsing effect */
 .pulse-border {
-  animation: borderPulse 2s infinite alternate ease-in-out;
+  position: relative;
+}
+.pulse-border::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  animation: borderPulse 2s infinite ease-out;
 }
 
 @keyframes borderPulse {
-  0% {
-    box-shadow: 0 0 0 0px rgba(99, 102, 241, 0.4);
-  }
-  100% {
-    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0);
-  }
+  0% { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1.15); opacity: 0; }
 }
 
-/* Dashboard Statistics Value pop animation */
-.metric-pop {
-  font-size: 2.75rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #818cf8 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Custom cards / panels hover elevations */
+.hover-card {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-/* Shimmer Loading states */
-.shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
-  background-size: 200% 100%;
-  animation: loadingShimmer 1.5s infinite linear;
-}
-
-@keyframes loadingShimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+.hover-card:hover {
+  transform: translateY(-2px);
 }
