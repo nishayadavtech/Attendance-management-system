@@ -34,9 +34,11 @@ import {
   Schedule as OvertimeIcon,
   Assessment as ReportsIcon,
 } from '@mui/icons-material';
+import { useTheme } from '@mui/material/styles';
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const theme = useTheme();
   const user = useSelector(selectCurrentUser);
   const { data: me, isLoading: meLoading } = useGetMeQuery();
   const { data: attendanceData, isLoading: attLoading } = useGetAttendanceQuery();
