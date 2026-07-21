@@ -21,6 +21,7 @@ import {
   Work as WorkIcon,
   AssignmentInd as RoleIcon,
 } from '@mui/icons-material';
+import { useTheme } from '@mui/material/styles';
 
 const ROLES = [
   { value: 'employee', label: 'Employee' },
@@ -45,6 +46,8 @@ const Signup = () => {
   const [validationError, setValidationError] = useState('');
   const [signup, { isLoading, error }] = useSignupMutation();
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -76,31 +79,37 @@ const Signup = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(circle at 50% 50%, #0d1127 0%, #030712 100%)',
+        background: isLight
+          ? 'radial-gradient(circle at 50% 50%, #f1f5f9 0%, #cbd5e1 100%)'
+          : 'radial-gradient(circle at 50% 50%, #0d1127 0%, #030712 100%)',
         p: 3,
         overflow: 'hidden',
       }}
     >
       {/* Decorative Blur Blobs */}
-      <div className="auth-bg-blob blob-1"></div>
-      <div className="auth-bg-blob blob-2"></div>
-      <div className="auth-bg-blob blob-3"></div>
+      <div className="auth-bg-blob blob-1" style={{ opacity: isLight ? 0.06 : 0.15 }}></div>
+      <div className="auth-bg-blob blob-2" style={{ opacity: isLight ? 0.06 : 0.15 }}></div>
+      <div className="auth-bg-blob blob-3" style={{ opacity: isLight ? 0.06 : 0.15 }}></div>
 
       <Card
         sx={{
           maxWidth: 460,
           width: '100%',
           borderRadius: '24px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-          background: 'rgba(15, 23, 42, 0.45)', // Translucent glass slate
+          boxShadow: isLight
+            ? '0 25px 50px -12px rgba(148, 163, 184, 0.25)'
+            : '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
+          background: isLight ? 'rgba(255, 255, 255, 0.75)' : 'rgba(15, 23, 42, 0.45)', // Translucent glass slate
           backdropFilter: 'blur(24px)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          border: `1px solid ${isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)'}`,
           zIndex: 10,
           transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
           '&:hover': {
             transform: 'translateY(-2px)',
-            borderColor: 'rgba(255, 255, 255, 0.12)',
-            boxShadow: '0 35px 60px rgba(0, 0, 0, 0.6)',
+            borderColor: isLight ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.12)',
+            boxShadow: isLight
+              ? '0 35px 60px rgba(148, 163, 184, 0.35)'
+              : '0 35px 60px rgba(0, 0, 0, 0.6)',
           },
         }}
       >
@@ -114,7 +123,9 @@ const Signup = () => {
                 fontWeight: 900,
                 textAlign: 'center',
                 letterSpacing: '-1px',
-                background: 'linear-gradient(135deg, #ffffff 0%, #94a3b8 100%)',
+                background: isLight
+                  ? 'linear-gradient(135deg, #0f172a 0%, #475569 100%)'
+                  : 'linear-gradient(135deg, #ffffff 0%, #94a3b8 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
@@ -151,10 +162,10 @@ const Signup = () => {
               sx={{
                 mb: 2,
                 '& .MuiOutlinedInput-root': {
-                  bgcolor: 'rgba(15, 23, 42, 0.3)',
-                  '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
-                  '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                  bgcolor: isLight ? 'rgba(0, 0, 0, 0.02)' : 'rgba(15, 23, 42, 0.3)',
+                  '& fieldset': { borderColor: theme.palette.divider },
+                  '&:hover fieldset': { borderColor: isLight ? 'rgba(0, 0, 0, 0.2)' : 'rgba(255, 255, 255, 0.15)' },
+                  '&.Mui-focused fieldset': { borderColor: theme.palette.primary.main, borderWidth: '1.5px' },
                 }
               }}
             />
@@ -181,10 +192,10 @@ const Signup = () => {
               sx={{
                 mb: 2,
                 '& .MuiOutlinedInput-root': {
-                  bgcolor: 'rgba(15, 23, 42, 0.3)',
-                  '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
-                  '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                  bgcolor: isLight ? 'rgba(0, 0, 0, 0.02)' : 'rgba(15, 23, 42, 0.3)',
+                  '& fieldset': { borderColor: theme.palette.divider },
+                  '&:hover fieldset': { borderColor: isLight ? 'rgba(0, 0, 0, 0.2)' : 'rgba(255, 255, 255, 0.15)' },
+                  '&.Mui-focused fieldset': { borderColor: theme.palette.primary.main, borderWidth: '1.5px' },
                 }
               }}
             />
@@ -211,10 +222,10 @@ const Signup = () => {
               sx={{
                 mb: 2.5,
                 '& .MuiOutlinedInput-root': {
-                  bgcolor: 'rgba(15, 23, 42, 0.3)',
-                  '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
-                  '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                  bgcolor: isLight ? 'rgba(0, 0, 0, 0.02)' : 'rgba(15, 23, 42, 0.3)',
+                  '& fieldset': { borderColor: theme.palette.divider },
+                  '&:hover fieldset': { borderColor: isLight ? 'rgba(0, 0, 0, 0.2)' : 'rgba(255, 255, 255, 0.15)' },
+                  '&.Mui-focused fieldset': { borderColor: theme.palette.primary.main, borderWidth: '1.5px' },
                 }
               }}
             />
@@ -235,10 +246,10 @@ const Signup = () => {
                 }}
                 sx={{
                   '& .MuiOutlinedInput-root': {
-                    bgcolor: 'rgba(15, 23, 42, 0.3)',
-                    '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
-                    '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
-                    '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                    bgcolor: isLight ? 'rgba(0, 0, 0, 0.02)' : 'rgba(15, 23, 42, 0.3)',
+                    '& fieldset': { borderColor: theme.palette.divider },
+                    '&:hover fieldset': { borderColor: isLight ? 'rgba(0, 0, 0, 0.2)' : 'rgba(255, 255, 255, 0.15)' },
+                    '&.Mui-focused fieldset': { borderColor: theme.palette.primary.main, borderWidth: '1.5px' },
                   }
                 }}
               >
@@ -264,10 +275,10 @@ const Signup = () => {
                 }}
                 sx={{
                   '& .MuiOutlinedInput-root': {
-                    bgcolor: 'rgba(15, 23, 42, 0.3)',
-                    '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
-                    '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
-                    '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                    bgcolor: isLight ? 'rgba(0, 0, 0, 0.02)' : 'rgba(15, 23, 42, 0.3)',
+                    '& fieldset': { borderColor: theme.palette.divider },
+                    '&:hover fieldset': { borderColor: isLight ? 'rgba(0, 0, 0, 0.2)' : 'rgba(255, 255, 255, 0.15)' },
+                    '&.Mui-focused fieldset': { borderColor: theme.palette.primary.main, borderWidth: '1.5px' },
                   }
                 }}
               >
@@ -329,7 +340,7 @@ const Signup = () => {
                   sx={{
                     fontWeight: 700,
                     textDecoration: 'none',
-                    color: '#818cf8',
+                    color: theme.palette.primary.main,
                     '&:hover': { textDecoration: 'underline' },
                   }}
                 >
