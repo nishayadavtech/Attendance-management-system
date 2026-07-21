@@ -31,6 +31,8 @@ import {
   Work as WorkIcon,
   SupervisorAccount as ManagerIcon,
   AdminPanelSettings as AdminIcon,
+  Schedule as OvertimeIcon,
+  Assessment as ReportsIcon,
 } from '@mui/icons-material';
 
 const Dashboard = () => {

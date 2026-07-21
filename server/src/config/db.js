@@ -29,13 +29,10 @@ const seedDemoData = async () => {
     console.error('Error seeding database:', err.message);
   }
 };
-
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(process.env.MONGO_URI);
+
     console.log('MongoDB connected successfully');
     await seedDemoData();
   } catch (error) {
@@ -43,5 +40,4 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
-
 module.exports = connectDB;
