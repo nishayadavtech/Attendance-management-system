@@ -116,6 +116,9 @@ const Login = () => {
               autoFocus
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              InputLabelProps={{
+                shrink: email ? true : undefined,
+              }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -136,6 +139,9 @@ const Login = () => {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              InputLabelProps={{
+                shrink: password ? true : undefined,
+              }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">

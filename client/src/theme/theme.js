@@ -167,9 +167,8 @@ export const getTheme = (mode) =>
                 backgroundColor: 'transparent',
               },
               '&.Mui-focused fieldset': {
-                borderWidth: '1px',
+                borderWidth: '1.5px',
                 borderColor: mode === 'light' ? '#4f46e5' : '#818cf8',
-                boxShadow: mode === 'light' ? '0 0 0 3px rgba(79, 70, 229, 0.12)' : '0 0 0 3px rgba(129, 140, 248, 0.15)',
               },
             },
           },
