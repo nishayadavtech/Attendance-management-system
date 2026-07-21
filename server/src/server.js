@@ -9,6 +9,7 @@ const User = require('./models/User');
 const Attendance = require('./models/Attendance');
 const OvertimeRequest = require('./models/OvertimeRequest');
 const { resolveAttendanceStatus, resolveGeofenceStatus, calculateStats } = require('./utils/attendanceUtils');
+const { sendWelcomeEmail } = require('./utils/email');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -39,6 +40,11 @@ app.post('/api/auth/signup', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = new User({ name, email, password: hashedPassword, role, department });
     await user.save();
+
+    // Send welcome email asynchronously
+    sendWelcomeEmail(email, name, role, department).catch((err) => {
+      logger.error(`Welcome email background transmission failed for ${email}:`, err);
+    });
 
     const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET || 'dev-secret', { expiresIn: '8h' });
     logger.info(`New user registered: ${email}`);
