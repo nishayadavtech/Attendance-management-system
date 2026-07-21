@@ -71,51 +71,45 @@ const Signup = () => {
   return (
     <Box
       sx={{
-        position: 'relative',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'radial-gradient(circle at 50% 50%, #0c1020 0%, #030712 100%)',
+        bgcolor: '#030303', // Minimal black background
         p: 3,
-        overflow: 'hidden',
       }}
     >
-      {/* Animated Glowing Blobs */}
-      <div className="auth-bg-blob blob-1"></div>
-      <div className="auth-bg-blob blob-2"></div>
-      <div className="auth-bg-blob blob-3"></div>
-
       <Card
         sx={{
-          maxWidth: 480,
+          maxWidth: 440,
           width: '100%',
-          borderRadius: '28px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-          background: 'rgba(17, 24, 39, 0.45)',
-          backdropFilter: 'blur(20px)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          zIndex: 10,
+          borderRadius: '16px',
+          bgcolor: '#09090b',
+          border: '1px solid rgba(255, 255, 255, 0.06)',
+          boxShadow: '0 30px 60px rgba(0, 0, 0, 0.4)',
+          transition: 'none',
+          '&:hover': {
+            transform: 'none',
+            boxShadow: '0 30px 60px rgba(0, 0, 0, 0.4)',
+          },
         }}
       >
-        <CardContent sx={{ p: { xs: 3, sm: 5 } }}>
+        <CardContent sx={{ p: { xs: 4, sm: 5 } }}>
           {/* Header/Branding */}
           <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 3 }}>
             <Typography
-              variant="h4"
+              variant="h5"
               component="h1"
               sx={{
                 fontWeight: 800,
                 textAlign: 'center',
-                letterSpacing: '-1px',
-                background: 'linear-gradient(135deg, #ffffff 0%, #94a3b8 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
+                letterSpacing: '-0.8px',
+                color: '#ffffff',
               }}
             >
               Create Account
             </Typography>
-            <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary', textAlign: 'center' }}>
+            <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary', textAlign: 'center', fontSize: '0.85rem' }}>
               Register to start tracking employee attendance
             </Typography>
           </Box>
@@ -135,7 +129,7 @@ const Signup = () => {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <PersonIcon sx={{ color: 'text.secondary', fontSize: '20px' }} />
+                    <PersonIcon sx={{ color: 'text.secondary', fontSize: '18px' }} />
                   </InputAdornment>
                 ),
               }}
@@ -154,7 +148,7 @@ const Signup = () => {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <EmailIcon sx={{ color: 'text.secondary', fontSize: '20px' }} />
+                    <EmailIcon sx={{ color: 'text.secondary', fontSize: '18px' }} />
                   </InputAdornment>
                 ),
               }}
@@ -173,14 +167,14 @@ const Signup = () => {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <LockIcon sx={{ color: 'text.secondary', fontSize: '20px' }} />
+                    <LockIcon sx={{ color: 'text.secondary', fontSize: '18px' }} />
                   </InputAdornment>
                 ),
               }}
               sx={{ mb: 2 }}
             />
 
-            <Box sx={{ display: 'flex', gap: 2, mb: 4, mt: 1 }}>
+            <Box sx={{ display: 'flex', gap: 2, mb: 3.5, mt: 1 }}>
               <TextField
                 select
                 fullWidth
@@ -190,7 +184,7 @@ const Signup = () => {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <RoleIcon sx={{ color: 'text.secondary', fontSize: '20px' }} />
+                      <RoleIcon sx={{ color: 'text.secondary', fontSize: '18px' }} />
                     </InputAdornment>
                   ),
                 }}
@@ -211,7 +205,7 @@ const Signup = () => {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <WorkIcon sx={{ color: 'text.secondary', fontSize: '20px' }} />
+                      <WorkIcon sx={{ color: 'text.secondary', fontSize: '18px' }} />
                     </InputAdornment>
                   ),
                 }}
@@ -225,13 +219,13 @@ const Signup = () => {
             </Box>
 
             {validationError && (
-              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '12px' }}>
+              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '8px', py: 0.5 }}>
                 {validationError}
               </Alert>
             )}
 
             {error && (
-              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '12px' }}>
+              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '8px', py: 0.5 }}>
                 {error.data?.message || 'Registration failed. Try again.'}
               </Alert>
             )}
@@ -242,19 +236,18 @@ const Signup = () => {
               variant="contained"
               disabled={isLoading}
               sx={{
-                py: 1.8,
-                fontSize: '1rem',
+                py: 1.5,
+                fontSize: '0.9rem',
                 fontWeight: 700,
-                borderRadius: '14px',
+                borderRadius: '10px',
                 mb: 3,
-                boxShadow: '0 8px 20px -6px rgba(99, 102, 241, 0.5)',
               }}
             >
-              {isLoading ? <CircularProgress size={24} sx={{ color: '#fff' }} /> : 'Sign Up'}
+              {isLoading ? <CircularProgress size={20} sx={{ color: '#000' }} /> : 'Sign Up'}
             </Button>
 
             <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
                 Already have an account?{' '}
                 <Link
                   component={RouterLink}
