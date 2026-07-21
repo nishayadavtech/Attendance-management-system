@@ -71,45 +71,57 @@ const Signup = () => {
   return (
     <Box
       sx={{
+        position: 'relative',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: '#030303', // Minimal black background
+        background: 'radial-gradient(circle at 50% 50%, #0d1127 0%, #030712 100%)',
         p: 3,
+        overflow: 'hidden',
       }}
     >
+      {/* Decorative Blur Blobs */}
+      <div className="auth-bg-blob blob-1"></div>
+      <div className="auth-bg-blob blob-2"></div>
+      <div className="auth-bg-blob blob-3"></div>
+
       <Card
         sx={{
-          maxWidth: 440,
+          maxWidth: 460,
           width: '100%',
-          borderRadius: '16px',
-          bgcolor: '#09090b',
-          border: '1px solid rgba(255, 255, 255, 0.06)',
-          boxShadow: '0 30px 60px rgba(0, 0, 0, 0.4)',
-          transition: 'none',
+          borderRadius: '24px',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
+          background: 'rgba(15, 23, 42, 0.45)', // Translucent glass slate
+          backdropFilter: 'blur(24px)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          zIndex: 10,
+          transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
           '&:hover': {
-            transform: 'none',
-            boxShadow: '0 30px 60px rgba(0, 0, 0, 0.4)',
+            transform: 'translateY(-2px)',
+            borderColor: 'rgba(255, 255, 255, 0.12)',
+            boxShadow: '0 35px 60px rgba(0, 0, 0, 0.6)',
           },
         }}
       >
         <CardContent sx={{ p: { xs: 4, sm: 5 } }}>
           {/* Header/Branding */}
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 3 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 3.5 }}>
             <Typography
-              variant="h5"
+              variant="h4"
               component="h1"
               sx={{
-                fontWeight: 800,
+                fontWeight: 900,
                 textAlign: 'center',
-                letterSpacing: '-0.8px',
-                color: '#ffffff',
+                letterSpacing: '-1px',
+                background: 'linear-gradient(135deg, #ffffff 0%, #94a3b8 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
               }}
             >
               Create Account
             </Typography>
-            <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary', textAlign: 'center', fontSize: '0.85rem' }}>
+            <Typography variant="body2" sx={{ mt: 1.2, color: 'text.secondary', textAlign: 'center', fontSize: '0.875rem' }}>
               Register to start tracking employee attendance
             </Typography>
           </Box>
@@ -136,7 +148,15 @@ const Signup = () => {
                   </InputAdornment>
                 ),
               }}
-              sx={{ mb: 2 }}
+              sx={{
+                mb: 2,
+                '& .MuiOutlinedInput-root': {
+                  bgcolor: 'rgba(15, 23, 42, 0.3)',
+                  '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
+                  '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
+                  '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                }
+              }}
             />
             <TextField
               margin="normal"
@@ -158,7 +178,15 @@ const Signup = () => {
                   </InputAdornment>
                 ),
               }}
-              sx={{ mb: 2 }}
+              sx={{
+                mb: 2,
+                '& .MuiOutlinedInput-root': {
+                  bgcolor: 'rgba(15, 23, 42, 0.3)',
+                  '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
+                  '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
+                  '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                }
+              }}
             />
             <TextField
               margin="normal"
@@ -180,7 +208,15 @@ const Signup = () => {
                   </InputAdornment>
                 ),
               }}
-              sx={{ mb: 2 }}
+              sx={{
+                mb: 2.5,
+                '& .MuiOutlinedInput-root': {
+                  bgcolor: 'rgba(15, 23, 42, 0.3)',
+                  '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
+                  '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
+                  '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                }
+              }}
             />
 
             <Box sx={{ display: 'flex', gap: 2, mb: 3.5, mt: 1 }}>
@@ -196,6 +232,14 @@ const Signup = () => {
                       <RoleIcon sx={{ color: 'text.secondary', fontSize: '18px' }} />
                     </InputAdornment>
                   ),
+                }}
+                sx={{
+                  '& .MuiOutlinedInput-root': {
+                    bgcolor: 'rgba(15, 23, 42, 0.3)',
+                    '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
+                    '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
+                    '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                  }
                 }}
               >
                 {ROLES.map((option) => (
@@ -218,6 +262,14 @@ const Signup = () => {
                     </InputAdornment>
                   ),
                 }}
+                sx={{
+                  '& .MuiOutlinedInput-root': {
+                    bgcolor: 'rgba(15, 23, 42, 0.3)',
+                    '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
+                    '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.15)' },
+                    '&.Mui-focused fieldset': { borderColor: '#818cf8', borderWidth: '1.5px' },
+                  }
+                }}
               >
                 {DEPARTMENTS.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
@@ -228,13 +280,13 @@ const Signup = () => {
             </Box>
 
             {validationError && (
-              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '8px', py: 0.5 }}>
+              <Alert severity="error" sx={{ mb: 3, borderRadius: '10px', py: 0.5 }}>
                 {validationError}
               </Alert>
             )}
 
             {error && (
-              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '8px', py: 0.5 }}>
+              <Alert severity="error" sx={{ mb: 3, borderRadius: '10px', py: 0.5 }}>
                 {error.data?.message || 'Registration failed. Try again.'}
               </Alert>
             )}
@@ -245,18 +297,30 @@ const Signup = () => {
               variant="contained"
               disabled={isLoading}
               sx={{
-                py: 1.5,
-                fontSize: '0.9rem',
+                py: 1.7,
+                fontSize: '0.95rem',
                 fontWeight: 700,
-                borderRadius: '10px',
-                mb: 3,
+                borderRadius: '12px',
+                mb: 3.5,
+                background: 'linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%)',
+                color: '#ffffff',
+                boxShadow: '0 8px 24px -6px rgba(79, 70, 229, 0.5)',
+                '&:hover': {
+                  background: 'linear-gradient(135deg, #4338ca 0%, #2563eb 100%)',
+                  boxShadow: '0 12px 28px -6px rgba(79, 70, 229, 0.6)',
+                  transform: 'translateY(-1px)',
+                },
+                '&:active': {
+                  transform: 'translateY(0)',
+                },
+                transition: 'all 0.15s ease',
               }}
             >
-              {isLoading ? <CircularProgress size={20} sx={{ color: '#000' }} /> : 'Sign Up'}
+              {isLoading ? <CircularProgress size={20} sx={{ color: '#ffffff' }} /> : 'Sign Up'}
             </Button>
 
             <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
-              <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.875rem' }}>
                 Already have an account?{' '}
                 <Link
                   component={RouterLink}
@@ -265,7 +329,7 @@ const Signup = () => {
                   sx={{
                     fontWeight: 700,
                     textDecoration: 'none',
-                    color: 'primary.main',
+                    color: '#818cf8',
                     '&:hover': { textDecoration: 'underline' },
                   }}
                 >
