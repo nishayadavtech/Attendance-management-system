@@ -156,11 +156,11 @@ const PunchClock = () => {
   }
 
   return (
-    <Box sx={{ maxWidth: 900, mx: 'auto' }}>
-      <Typography variant="h4" sx={{ fontWeight: 800, mb: 0.5, letterSpacing: '-0.5px' }}>
+    <Box sx={{ maxWidth: 1000, mx: 'auto' }}>
+      <Typography variant="h4" sx={{ fontWeight: 900, mb: 0.5, letterSpacing: '-1px' }}>
         Punch Clock Verification
       </Typography>
-      <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+      <Typography variant="body1" color="text.secondary" sx={{ mb: 5, fontSize: '0.95rem' }}>
         Clock in and out using real-time photo verification and GPS coordinates.
       </Typography>
 
@@ -169,33 +169,36 @@ const PunchClock = () => {
         <Grid item xs={12} md={6}>
           {activeRecord ? (
             <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <CardContent sx={{ textAlign: 'center', py: 6 }}>
+              <CardContent sx={{ textAlign: 'center', py: 8, px: 4 }}>
                 <Box
                   sx={{
-                    width: 70,
-                    height: 70,
+                    width: 80,
+                    height: 80,
                     borderRadius: '50%',
-                    bgcolor: 'success.light',
+                    background: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     mx: 'auto',
-                    mb: 3,
+                    mb: 3.5,
+                    boxShadow: '0 10px 25px -5px rgba(22, 163, 74, 0.4)',
+                    border: '2px solid rgba(255, 255, 255, 0.1)',
                   }}
+                  className="pulse-border"
                 >
-                  <SuccessIcon sx={{ color: '#fff', fontSize: 36 }} />
+                  <SuccessIcon sx={{ color: '#fff', fontSize: 40 }} />
                 </Box>
-                <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
+                <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, letterSpacing: '-0.5px' }}>
                   You are currently Clocked In
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 5, fontWeight: 500 }}>
                   Started Shift on:{' '}
-                  {new Date(activeRecord.punchInTime).toLocaleDateString()} at{' '}
-                  {new Date(activeRecord.punchInTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  <span style={{ fontWeight: 700 }}>{new Date(activeRecord.punchInTime).toLocaleDateString()}</span> at{' '}
+                  <span style={{ fontWeight: 700 }}>{new Date(activeRecord.punchInTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 </Typography>
 
                 {punchOutErr && (
-                  <Alert severity="error" sx={{ mb: 3, mx: 2, borderRadius: 2 }}>
+                  <Alert severity="error" sx={{ mb: 4, borderRadius: '12px' }}>
                     {punchOutErr.data?.message || 'Punch out failed.'}
                   </Alert>
                 )}
@@ -207,7 +210,15 @@ const PunchClock = () => {
                   startIcon={<PunchOutIcon />}
                   onClick={handlePunchOut}
                   disabled={punchOutLoading}
-                  sx={{ py: 1.75, px: 6, fontSize: '1.05rem', borderRadius: '12px' }}
+                  sx={{
+                    py: 1.8,
+                    px: 6,
+                    fontSize: '1rem',
+                    borderRadius: '14px',
+                    fontWeight: 700,
+                    background: 'linear-gradient(135deg, #dc2626 0%, #ef4444 100%)',
+                    boxShadow: '0 8px 25px -5px rgba(220, 38, 38, 0.4)',
+                  }}
                 >
                   {punchOutLoading ? 'Punching Out...' : 'Punch Out Now'}
                 </Button>
@@ -216,26 +227,25 @@ const PunchClock = () => {
           ) : (
             <Card>
               <CardContent sx={{ p: 4 }}>
-                <Typography variant="h6" sx={{ fontWeight: 700, mb: 3 }}>
-                  Selfie Authentication (No Uploads)
+                <Typography variant="subtitle2" color="text.secondary" sx={{ fontWeight: 750, mb: 2 }}>
+                  SELFIE AUTHENTICATION (NO UPLOADS)
                 </Typography>
 
                 {/* Webcam Box */}
                 <Box
                   sx={{
                     width: '100%',
-                    height: 280,
-                    borderRadius: '12px',
-                    bgcolor: 'black',
+                    height: 290,
+                    borderRadius: '18px',
+                    bgcolor: '#090d16',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     overflow: 'hidden',
                     position: 'relative',
-                    mb: 3,
-                    border: '1px solid',
-                    borderColor: 'divider',
+                    mb: 3.5,
                   }}
+                  className={cameraActive ? "scanner-frame" : ""}
                 >
                   {cameraActive && (
                     <video
@@ -252,17 +262,17 @@ const PunchClock = () => {
                   )}
 
                   {!cameraActive && !selfie && (
-                    <Box sx={{ textAlign: 'center', color: 'grey.500', p: 3 }}>
-                      <CameraIcon sx={{ fontSize: 50, mb: 1, color: 'text.secondary' }} />
-                      <Typography variant="body2" color="text.secondary">
-                        Webcam is off. Click below to begin selfie capture.
+                    <Box sx={{ textAlign: 'center', p: 3 }}>
+                      <CameraIcon sx={{ fontSize: 50, mb: 1.5, color: 'text.secondary' }} />
+                      <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500, maxW: 240, mx: 'auto' }}>
+                        Camera stream is inactive. Please turn on your camera to take a verification selfie.
                       </Typography>
                     </Box>
                   )}
                 </Box>
 
                 {cameraError && (
-                  <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>
+                  <Alert severity="error" sx={{ mb: 3, borderRadius: '12px' }}>
                     {cameraError}
                   </Alert>
                 )}
@@ -274,7 +284,7 @@ const PunchClock = () => {
                       variant="outlined"
                       startIcon={<CameraIcon />}
                       onClick={startCamera}
-                      sx={{ py: 1.25, borderRadius: '10px' }}
+                      sx={{ py: 1.4, px: 3, borderRadius: '12px', fontWeight: 700 }}
                     >
                       {selfie ? 'Retake Photo' : 'Activate Camera'}
                     </Button>
@@ -283,7 +293,7 @@ const PunchClock = () => {
                       variant="contained"
                       color="secondary"
                       onClick={captureSelfie}
-                      sx={{ py: 1.25, borderRadius: '10px' }}
+                      sx={{ py: 1.4, px: 3, borderRadius: '12px', fontWeight: 700 }}
                     >
                       Capture Selfie
                     </Button>
@@ -293,7 +303,7 @@ const PunchClock = () => {
                       variant="text"
                       color="inherit"
                       onClick={stopCamera}
-                      sx={{ py: 1.25, borderRadius: '10px' }}
+                      sx={{ py: 1.4, px: 3, borderRadius: '12px', fontWeight: 700 }}
                     >
                       Cancel
                     </Button>
@@ -311,46 +321,46 @@ const PunchClock = () => {
             <Grid item xs={12}>
               <Card sx={{ height: '100%' }}>
                 <CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', height: '100%' }}>
-                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
-                    GPS Geolocation Audit
+                  <Typography variant="subtitle2" color="text.secondary" sx={{ fontWeight: 750, mb: 2 }}>
+                    GPS GEOLOCATION AUDIT
                   </Typography>
 
-                  <Box sx={{ bgcolor: 'background.default', p: 3, borderRadius: '12px', mb: 3 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                      <LocationIcon sx={{ color: 'primary.main' }} />
-                      <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                  <Box sx={{ bgcolor: 'background.default', p: 3, borderRadius: '18px', mb: 3.5, border: '1px solid rgba(99, 102, 241, 0.05)' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+                      <LocationIcon sx={{ color: 'primary.main', fontSize: '22px' }} />
+                      <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
                         Current Geolocation
                       </Typography>
                     </Box>
-                    <Divider sx={{ mb: 2 }} />
+                    <Divider sx={{ mb: 2.5 }} />
 
                     {locationLoading ? (
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, py: 1 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 1 }}>
                         <CircularProgress size={20} />
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500 }}>
                           Retrieving precision GPS coordinates...
                         </Typography>
                       </Box>
                     ) : locationError ? (
-                      <Alert severity="error" sx={{ py: 0.5, borderRadius: 2 }}>
+                      <Alert severity="error" sx={{ py: 0.5, borderRadius: '12px' }}>
                         {locationError}
                       </Alert>
                     ) : location ? (
                       <Box>
-                        <Grid container spacing={1}>
+                        <Grid container spacing={2}>
                           <Grid item xs={6}>
-                            <Typography variant="caption" color="text.secondary" display="block">
+                            <Typography variant="caption" color="text.secondary" display="block" sx={{ fontWeight: 700, mb: 0.5 }}>
                               LATITUDE
                             </Typography>
-                            <Typography variant="body1" sx={{ fontFamily: 'monospace', fontWeight: 600 }}>
+                            <Typography variant="body1" sx={{ fontFamily: 'monospace', fontWeight: 750, color: 'primary.main', fontSize: '1.05rem' }}>
                               {location.latitude.toFixed(6)}
                             </Typography>
                           </Grid>
                           <Grid item xs={6}>
-                            <Typography variant="caption" color="text.secondary" display="block">
+                            <Typography variant="caption" color="text.secondary" display="block" sx={{ fontWeight: 700, mb: 0.5 }}>
                               LONGITUDE
                             </Typography>
-                            <Typography variant="body1" sx={{ fontFamily: 'monospace', fontWeight: 600 }}>
+                            <Typography variant="body1" sx={{ fontFamily: 'monospace', fontWeight: 750, color: 'primary.main', fontSize: '1.05rem' }}>
                               {location.longitude.toFixed(6)}
                             </Typography>
                           </Grid>
@@ -359,11 +369,11 @@ const PunchClock = () => {
                           label="Inside Geofenced Perimeter"
                           color="success"
                           size="small"
-                          sx={{ mt: 2.5, fontWeight: 600 }}
+                          sx={{ mt: 3, fontWeight: 800, fontSize: '0.675rem' }}
                         />
                       </Box>
                     ) : (
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 500 }}>
                         No GPS coordinates retrieved yet.
                       </Typography>
                     )}
@@ -374,7 +384,7 @@ const PunchClock = () => {
                     startIcon={<RefreshIcon />}
                     onClick={fetchLocation}
                     disabled={locationLoading}
-                    sx={{ borderRadius: '10px', alignSelf: 'flex-start' }}
+                    sx={{ borderRadius: '12px', alignSelf: 'flex-start', py: 1, px: 2.5, fontWeight: 700 }}
                   >
                     Refresh Location
                   </Button>
@@ -385,13 +395,13 @@ const PunchClock = () => {
                       <Divider sx={{ mb: 3 }} />
 
                       {punchInErr && (
-                        <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>
+                        <Alert severity="error" sx={{ mb: 2.5, borderRadius: '12px' }}>
                           {punchInErr.data?.message || 'Punch in failed.'}
                         </Alert>
                       )}
 
                       {hasPunchedInToday && (
-                        <Alert severity="info" sx={{ mb: 2, borderRadius: 2 }}>
+                        <Alert severity="info" sx={{ mb: 2.5, borderRadius: '12px' }}>
                           You have already completed a session today. Continuing will register a new punch record.
                         </Alert>
                       )}
@@ -404,13 +414,20 @@ const PunchClock = () => {
                         startIcon={<PunchInIcon />}
                         disabled={!isPunchInEnabled || punchInLoading}
                         onClick={handlePunchIn}
-                        sx={{ py: 1.75, fontSize: '1.05rem', borderRadius: '12px' }}
+                        sx={{
+                          py: 1.8,
+                          fontSize: '1rem',
+                          borderRadius: '14px',
+                          fontWeight: 700,
+                          background: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)',
+                          boxShadow: '0 8px 25px -5px rgba(22, 163, 74, 0.4)',
+                        }}
                       >
                         {punchInLoading ? 'Punching In...' : 'Verify & Punch In'}
                       </Button>
 
                       {!selfie && (
-                        <Typography variant="caption" color="text.secondary" display="block" align="center" sx={{ mt: 1 }}>
+                        <Typography variant="caption" color="text.secondary" display="block" align="center" sx={{ mt: 1.5, fontWeight: 500 }}>
                           * Capture selfie to unlock Punch In
                         </Typography>
                       )}

@@ -46,37 +46,71 @@ const Login = () => {
   return (
     <Box
       sx={{
+        position: 'relative',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
-        p: 2,
+        background: 'radial-gradient(circle at 50% 50%, #0c1020 0%, #030712 100%)',
+        p: 3,
+        overflow: 'hidden',
       }}
     >
-      <Card sx={{ maxWidth: 420, width: '100%', borderRadius: 4, boxShadow: 24, border: 'none' }}>
-        <CardContent sx={{ p: 4 }}>
+      {/* Animated Glowing Blobs */}
+      <div className="auth-bg-blob blob-1"></div>
+      <div className="auth-bg-blob blob-2"></div>
+      <div className="auth-bg-blob blob-3"></div>
+
+      <Card
+        sx={{
+          maxWidth: 440,
+          width: '100%',
+          borderRadius: '28px',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
+          background: 'rgba(17, 24, 39, 0.45)',
+          backdropFilter: 'blur(20px)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          zIndex: 10,
+          transition: 'transform 0.3s ease',
+          '&:hover': {
+            transform: 'none', // Override standard hover behavior for login card
+          },
+        }}
+      >
+        <CardContent sx={{ p: { xs: 3, sm: 5 } }}>
           {/* Header/Branding */}
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 3 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 4 }}>
             <Box
               sx={{
-                width: 50,
-                height: 50,
-                borderRadius: '14px',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%)',
+                width: 56,
+                height: 56,
+                borderRadius: '16px',
+                background: 'linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                mb: 2,
-                boxShadow: '0 8px 16px rgba(79, 70, 229, 0.3)',
+                mb: 2.5,
+                boxShadow: '0 10px 25px -5px rgba(99, 102, 241, 0.4)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
               }}
             >
-              <CameraIcon sx={{ color: '#fff', fontSize: '26px' }} />
+              <CameraIcon sx={{ color: '#fff', fontSize: '28px' }} />
             </Box>
-            <Typography variant="h4" component="h1" sx={{ fontWeight: 800, textAlign: 'center', letterSpacing: '-0.5px' }}>
+            <Typography
+              variant="h4"
+              component="h1"
+              sx={{
+                fontWeight: 800,
+                textAlign: 'center',
+                letterSpacing: '-1px',
+                background: 'linear-gradient(135deg, #ffffff 0%, #94a3b8 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
               Sign In
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, textAlign: 'center' }}>
+            <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary', textAlign: 'center' }}>
               Access the Attendance Management Portal
             </Typography>
           </Box>
@@ -121,17 +155,17 @@ const Login = () => {
                   </InputAdornment>
                 ),
               }}
-              sx={{ mb: 3 }}
+              sx={{ mb: 3.5 }}
             />
 
             {validationError && (
-              <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>
+              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '12px' }}>
                 {validationError}
               </Alert>
             )}
 
             {error && (
-              <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>
+              <Alert severity="error" sx={{ mb: 2.5, borderRadius: '12px' }}>
                 {error.data?.message || 'Login failed. Please verify credentials.'}
               </Alert>
             )}
@@ -142,20 +176,31 @@ const Login = () => {
               variant="contained"
               disabled={isLoading}
               sx={{
-                py: 1.5,
+                py: 1.8,
                 fontSize: '1rem',
                 fontWeight: 700,
-                borderRadius: '10px',
-                mb: 2,
+                borderRadius: '14px',
+                mb: 3,
+                boxShadow: '0 8px 20px -6px rgba(99, 102, 241, 0.5)',
               }}
             >
               {isLoading ? <CircularProgress size={24} sx={{ color: '#fff' }} /> : 'Log In'}
             </Button>
 
             <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 Don't have an account?{' '}
-                <Link component={RouterLink} to="/signup" variant="subtitle2" sx={{ fontWeight: 600, textDecoration: 'none' }}>
+                <Link
+                  component={RouterLink}
+                  to="/signup"
+                  variant="subtitle2"
+                  sx={{
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    color: 'primary.main',
+                    '&:hover': { textDecoration: 'underline' },
+                  }}
+                >
                   Register here
                 </Link>
               </Typography>
