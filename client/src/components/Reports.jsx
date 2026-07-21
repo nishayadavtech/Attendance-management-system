@@ -162,35 +162,57 @@ const Reports = () => {
               Report Filters & Parameters
             </Typography>
           </Box>
-          <Grid container spacing={2} alignItems="center">
+          <Grid container spacing={2} alignItems="flex-end">
             <Grid item xs={12} sm={3}>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', display: 'block', mb: 0.8, textTransform: 'uppercase', letterSpacing: '0.5px', fontSize: '0.7rem' }}>
+                Start Date
+              </Typography>
               <TextField
                 fullWidth
-                label="Start Date"
                 type="date"
-                InputLabelProps={{ shrink: true }}
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
+                sx={{
+                  '& .MuiOutlinedInput-root': {
+                    height: 48,
+                    borderRadius: '10px',
+                  }
+                }}
               />
             </Grid>
             <Grid item xs={12} sm={3}>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', display: 'block', mb: 0.8, textTransform: 'uppercase', letterSpacing: '0.5px', fontSize: '0.7rem' }}>
+                End Date
+              </Typography>
               <TextField
                 fullWidth
-                label="End Date"
                 type="date"
-                InputLabelProps={{ shrink: true }}
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
+                sx={{
+                  '& .MuiOutlinedInput-root': {
+                    height: 48,
+                    borderRadius: '10px',
+                  }
+                }}
               />
             </Grid>
             {!isEmployee && (
               <Grid item xs={12} sm={4}>
+                <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', display: 'block', mb: 0.8, textTransform: 'uppercase', letterSpacing: '0.5px', fontSize: '0.7rem' }}>
+                  Filter by Employee
+                </Typography>
                 <TextField
                   select
                   fullWidth
-                  label="Filter by Employee"
                   value={selectedUser}
                   onChange={(e) => setSelectedUser(e.target.value)}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      height: 48,
+                      borderRadius: '10px',
+                    }
+                  }}
                 >
                   <MenuItem value="">
                     <em>All Employees</em>
@@ -209,7 +231,7 @@ const Reports = () => {
                 color="inherit"
                 fullWidth
                 onClick={handleClearFilters}
-                sx={{ height: 50, borderRadius: '10px' }}
+                sx={{ height: 48, borderRadius: '10px', fontWeight: 700 }}
               >
                 Clear
               </Button>
