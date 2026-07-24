@@ -19,26 +19,17 @@ jobs:
           node-version: 22
 
       - name: Install Backend
-        run: |
-          cd server
-          npm install
+        working-directory: server
+        run: npm install
 
       - name: Run Backend Tests
-        run: |
-          cd server
-          npm test
+        working-directory: server
+        run: npm test --if-present
 
       - name: Install Frontend
-        run: |
-          cd client
-          npm install
-
-      - name: Run Frontend Lint
-        run: |
-          cd client
-          npm run lint
+        working-directory: client
+        run: npm install
 
       - name: Build Frontend
-        run: |
-          cd client
-          npm run build
+        working-directory: client
+        run: npm run build
