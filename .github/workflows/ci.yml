@@ -1,0 +1,44 @@
+name: MERN CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Backend
+        run: |
+          cd server
+          npm install
+
+      - name: Run Backend Tests
+        run: |
+          cd server
+          npm test
+
+      - name: Install Frontend
+        run: |
+          cd client
+          npm install
+
+      - name: Run Frontend Lint
+        run: |
+          cd client
+          npm run lint
+
+      - name: Build Frontend
+        run: |
+          cd client
+          npm run build
